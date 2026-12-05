@@ -13,8 +13,10 @@ draft: true
 
 Vite fait je regarde les fonctionnalités 
 
-# Un gros titre pour la forme 
+# Un gros titre pour la forme
 
 **Si je veux mettre en gras ?**
 
-Ok tout ça est nickel
+Ok tout ça est nickel\[^1\]
+
+\[^1\] juste une note de bas de page
