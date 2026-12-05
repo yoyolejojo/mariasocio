@@ -5,8 +5,8 @@ import { EMAIL, LINKEDIN, SITE_TITLE } from '../consts';
 <footer class="pied">
 	<span>© {new Date().getFullYear()} {SITE_TITLE}</span>
 	<nav aria-label="Contact">
-		{EMAIL ? <a href={`mailto:${EMAIL}`}>{EMAIL}</a> : <span>E-mail <span class="todo">À COMPLÉTER</span></span>}
-		{LINKEDIN ? <a href={LINKEDIN}>LinkedIn</a> : <span>LinkedIn <span class="todo">À COMPLÉTER</span></span>}
+		{EMAIL ? <a href={`mailto:${EMAIL}`}>{EMAIL}</a> : <span>E-mail <span class="todo"></span></span>}
+		{LINKEDIN ? <a href={LINKEDIN}>LinkedIn</a> : <span>LinkedIn <span class="todo"></span></span>}
 		<a href="/rss.xml">Flux RSS</a>
 	</nav>
 </footer>
