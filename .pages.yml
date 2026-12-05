@@ -1,0 +1,86 @@
+# Configuration de Pages CMS (https://app.pagescms.org) : ce que Maria voit et peut modifier.
+# Les champs doivent rester d'accord avec src/content.config.ts.
+media:
+  input: public/uploads
+  output: /uploads
+  extensions: [png, jpg, jpeg, webp, svg]
+  rename: safe
+
+content:
+  - name: articles
+    label: Articles
+    icon: News01
+    type: collection
+    path: src/content/articles
+    filename: '{year}-{month}-{day}-{primary}.md'
+    create:
+      label: Nouvel article
+    view:
+      fields: [title, type, pubDate, draft]
+      primary: title
+      sort: [pubDate, title]
+      search: [title, description]
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - name: title
+        label: Titre
+        type: string
+        required: true
+      - name: description
+        label: Chapeau
+        description: Deux phrases qui disent la question posée et ce que le texte apporte. Affiché sous le titre et dans la liste des articles.
+        type: text
+        required: true
+      - name: type
+        label: Type d'article
+        type: select
+        required: true
+        options:
+          values: [Analyse, Note de lecture, Entretien]
+      - name: themes
+        label: Thèmes
+        description: Un thème par ligne (ex. travail, inégalités).
+        type: string
+        list: true
+      - name: pubDate
+        label: Date de publication
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: draft
+        label: Brouillon (non publié sur le site)
+        description: Cochée, l'article est enregistré mais n'apparaît pas sur le site.
+        type: boolean
+        default: true
+      - name: figures
+        label: Figures (graphiques, images)
+        description: Pour placer une figure dans le texte, écrire seul sur une ligne « [Figure 1] », « [Figure 2] »…
+        type: object
+        list:
+          collapsible:
+            summary: 'Figure {index} — {legende}'
+        fields:
+          - name: image
+            label: Image
+            type: image
+            required: true
+          - name: alt
+            label: Description de l'image (pour les personnes malvoyantes)
+            description: Ce que montre l'image, en une ou deux phrases. Obligatoire.
+            type: text
+            required: true
+          - name: legende
+            label: Légende
+            type: string
+          - name: source
+            label: Source
+            type: string
+      - name: body
+        label: Texte de l'article
+        type: rich-text
+        options:
+          # Les images passent par « Figures » pour imposer description, légende et source.
+          media: false
