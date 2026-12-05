@@ -10,7 +10,7 @@ const articles = defineCollection({
 		description: z.string(),
 		pubDate: z.coerce.date(),
 		updatedDate: z.coerce.date().optional(),
-		type: z.enum(['Analyse', 'Note de lecture', 'Entretien']),
+		type: z.enum(['Vulgarisation', "Sujet d'actualité", 'Analyse']),
 		themes: z.array(z.string()).default([]),
 		draft: z.boolean().default(false),
 		figures: z

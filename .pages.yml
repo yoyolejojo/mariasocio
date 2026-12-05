@@ -38,7 +38,7 @@ content:
         type: select
         required: true
         options:
-          values: [Analyse, Note de lecture, Entretien]
+          values: [Vulgarisation, "Sujet d'actualité", Analyse]
       - name: themes
         label: Thèmes
         description: Un thème par ligne (ex. travail, inégalités).

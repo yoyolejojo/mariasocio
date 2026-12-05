@@ -29,7 +29,7 @@ Le site d'une chercheuse qui écrit : le parcours professionnel et le travail d'
 
 - Pages (en français) : Accueil (présentation courte, lien vers le CV, derniers articles) ; Articles (liste par date, filtres par thème et par type) ; Article (lecture longue avec notes, références, tableaux, graphiques) ; À propos et CV (parcours lisible sur la page + PDF téléchargeable) ; pied de page avec e-mail et LinkedIn.
 - Le contenu est rédigé dans Pages CMS par une personne qui n'est pas développeuse : les images (PNG, JPG, WebP, SVG) s'insèrent depuis le CMS, avec texte alternatif, légende et source saisissables (`.pages.yml`).
-- Types d'articles de départ : analyse, note de lecture, entretien (exemples du brief, à confirmer).
+- Types d'articles (confirmés par Maria) : vulgarisation, sujet d'actualité, analyse.
 
 ## Capabilities and Constraints
 
