@@ -80,6 +80,7 @@ content:
             type: string
       - name: body
         label: Texte de l'article
+        description: "Note de bas de page : écrire [^1] à l'endroit de l'appel, puis tout en bas, sur une ligne à part, [^1] suivi du texte de la note. Utiliser [^2], [^3]… pour les suivantes."
         type: rich-text
         options:
           # Les images passent par « Figures » pour imposer description, légende et source.

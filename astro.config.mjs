@@ -5,6 +5,7 @@ import { satteri } from '@astrojs/markdown-satteri';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 import { figures } from './src/lib/figures.mjs';
+import { notes } from './src/lib/notes.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -12,7 +13,7 @@ export default defineConfig({
 	integrations: [mdx(), sitemap()],
 	markdown: {
 		processor: satteri({
-			mdastPlugins: [figures],
+			mdastPlugins: [notes, figures],
 			features: {
 				gfm: {
 					footnotes: {
