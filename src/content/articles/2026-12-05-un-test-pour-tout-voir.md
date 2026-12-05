@@ -19,4 +19,10 @@ Vite fait je regarde les fonctionnalités
 
 Ok tout ça est nickel\[^1\]
 
-\[^1\] juste une note de bas de page
+Blablablablabl encore des tests on en peut plus 
+
+Je veux essayer de faire une note de bas de page\[^2\]
+
+\[^1\] : juste une note de bas de page
+
+\[^2\] : Une deuxieme note
