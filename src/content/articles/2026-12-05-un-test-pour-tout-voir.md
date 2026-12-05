@@ -1,0 +1,20 @@
+---
+title: "Un test pour tout voir "
+description: Juste un petit test
+type: Analyse
+pubDate: 2026-12-05
+draft: true
+---
+
+| Oui oui |  |  |
+| --------------------- | --- | --- |
+| Bonjour juste un test |  |  |
+|  |  |  |
+
+Vite fait je regarde les fonctionnalités 
+
+# Un gros titre pour la forme 
+
+**Si je veux mettre en gras ?**
+
+Ok tout ça est nickel
