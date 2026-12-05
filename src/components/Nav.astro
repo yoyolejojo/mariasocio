@@ -1,0 +1,13 @@
+---
+const path = Astro.url.pathname;
+const liens = [
+	['/', 'Accueil'],
+	['/articles/', 'Articles'],
+	['/about/', 'À propos & CV'],
+];
+const actif = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<nav class="nav" aria-label="Menu principal">
+	{liens.map(([href, label]) => <a href={href} aria-current={actif(href) ? 'page' : undefined}>{label}</a>)}
+</nav>

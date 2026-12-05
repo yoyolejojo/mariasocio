@@ -1,38 +1,32 @@
 // @ts-check
 
 import mdx from '@astrojs/mdx';
+import { satteri } from '@astrojs/markdown-satteri';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
-import { satteri } from '@astrojs/markdown-satteri';
 import { figures } from './src/lib/figures.mjs';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://example.com',
+	site: 'https://example.com', // À COMPLÉTER : adresse définitive du site
 	integrations: [mdx(), sitemap()],
-	markdown: { processor: satteri({ mdastPlugins: [figures] }) },
-	fonts: [
-		{
-			provider: fontProviders.local(),
-			name: 'Atkinson',
-			cssVariable: '--font-atkinson',
-			fallbacks: ['sans-serif'],
-			options: {
-				variants: [
-					{
-						src: ['./src/assets/fonts/atkinson-regular.woff'],
-						weight: 400,
-						style: 'normal',
-						display: 'swap',
+	markdown: {
+		processor: satteri({
+			mdastPlugins: [figures],
+			features: {
+				gfm: {
+					footnotes: {
+						label: 'Notes et références',
+						backLabel: "Retour à l'appel de note {reference}",
 					},
-					{
-						src: ['./src/assets/fonts/atkinson-bold.woff'],
-						weight: 700,
-						style: 'normal',
-						display: 'swap',
-					},
-				],
+				},
 			},
-		},
+		}),
+	},
+	// Polices téléchargées au build et servies par le site lui-même (pas d'appel à Google chez le lecteur).
+	fonts: [
+		{ provider: fontProviders.google(), name: 'Gloock', cssVariable: '--font-titre', weights: [400], fallbacks: ['serif'] },
+		{ provider: fontProviders.google(), name: 'Source Serif 4', cssVariable: '--font-texte', weights: [400, 600], styles: ['normal', 'italic'], fallbacks: ['serif'] },
+		{ provider: fontProviders.google(), name: 'Hanken Grotesk', cssVariable: '--font-ui', weights: [400, 500, 700], fallbacks: ['sans-serif'] },
 	],
 });

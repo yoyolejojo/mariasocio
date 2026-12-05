@@ -1,59 +1,53 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
+import ArticleList from '../components/ArticleList.astro';
+import Nav from '../components/Nav.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import Page from '../layouts/Page.astro';
+import { getArticles } from '../lib/articles';
+
+const articles = (await getArticles()).slice(0, 6);
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to
-				build a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your{' '}
-				<code>astro.config.mjs</code> file. You can customize your setup with{' '}
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like
-				Tailwind, React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>
-					Edit this page in <code>src/pages/index.astro</code>
-				</li>
-				<li>
-					Edit the site header items in <code>src/components/Header.astro</code>
-				</li>
-				<li>
-					Add your name to the footer in <code>src/components/Footer.astro</code>
-				</li>
-				<li>
-					Check out the included blog posts in <code>src/content/blog/</code>
-				</li>
-				<li>
-					Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code>
-				</li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to{' '}
-				<a href="https://docs.astro.build/">read the docs</a> or{' '}
-				<a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out{' '}
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a> by{' '}
-				<a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+<Page title={SITE_TITLE} description={SITE_DESCRIPTION} header={false}>
+	<div class="couv-wrap">
+		<section class="couv" aria-label="Présentation">
+			<div class="haut"><span>Sociologie · Économie</span><span>Site personnel</span></div>
+			<h1>[Prénom<br />Nom]</h1>
+			<p class="situ">Situation · recherche <span class="todo">À COMPLÉTER</span></p>
+			<p class="lede">Présentation courte en deux phrases : qui elle est, ce qu'elle cherche. <span class="todo">À COMPLÉTER</span></p>
+			<div class="cta">
+				<a class="btn pri" href="/cv.pdf">Télécharger le CV (PDF)</a>
+				<a class="btn sec" href="/about/">Parcours</a>
+			</div>
+		</section>
+		<div class="som">
+			<Nav />
+			<ArticleList articles={articles} titre="Sommaire — derniers articles" une />
+			{articles.length > 0 && <p class="tous"><a href="/articles/">Tous les articles →</a></p>}
+		</div>
+	</div>
+</Page>
+
+<style>
+	.couv-wrap { display: grid; grid-template-columns: minmax(0, 680px) 1fr; min-height: 100vh; }
+	.couv { background: var(--bx); color: #fff; padding: 40px 56px 48px; display: flex; flex-direction: column; }
+	.haut { display: flex; justify-content: space-between; font-size: 14px; font-weight: 500; color: var(--rose); border-bottom: 1px solid rgb(242 184 198 / .5); padding-bottom: 14px; }
+	h1 { font: 400 104px/.92 var(--font-titre); letter-spacing: -.02em; margin-top: auto; padding-top: 64px; }
+	.situ { font-size: 18px; font-weight: 500; color: var(--rose); margin-top: 20px; }
+	.lede { font: 22px/1.45 var(--font-texte); margin-top: 28px; max-width: 32ch; color: #fbe6eb; }
+	.cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+	.btn { display: inline-flex; align-items: center; min-height: 54px; padding: 0 26px; font-weight: 700; font-size: 16px; text-decoration: none; }
+	.btn.pri { background: #fff; color: var(--bx); }
+	.btn.sec { border: 1px solid var(--rose); color: #fff; }
+	.btn:focus-visible { outline-color: #fff; }
+	.som { padding: 40px 64px 40px; }
+	.som :global(.nav) { justify-content: flex-end; border-bottom: 1px solid var(--ink); padding-bottom: 14px; }
+	.tous { margin-top: 20px; font-weight: 700; }
+	@media (max-width: 900px) {
+		.couv-wrap { grid-template-columns: 1fr; min-height: 0; }
+		.couv { padding: 28px 20px 40px; }
+		h1 { font-size: 60px; padding-top: 48px; }
+		.som { padding: 28px 20px 48px; }
+		.som :global(.nav) { justify-content: flex-start; }
+	}
+</style>

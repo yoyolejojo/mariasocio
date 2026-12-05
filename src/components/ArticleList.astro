@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	articles: CollectionEntry<'articles'>[];
+	titre: string;
+	une?: boolean; // premier article mis en avant (accueil)
+}
+
+const { articles, titre, une = false } = Astro.props;
+const [premier, ...suite] = une ? articles : [undefined, ...articles];
+const lien = (a: CollectionEntry<'articles'>) => `/articles/${a.id}/`;
+const marques = (a: CollectionEntry<'articles'>) => [
+	a.data.draft && 'BROUILLON',
+	a.data.title.includes('CONTENU DE TEST') && 'CONTENU DE TEST',
+].filter(Boolean);
+---
+
+<section class="liste" aria-labelledby="liste-titre">
+	<h2 id="liste-titre">{titre}</h2>
+	{articles.length === 0 && <p class="vide">Aucun article publié pour l'instant.</p>}
+	{premier && (
+		<article class="une">
+			<div class="meta">
+				<b>{premier.data.type}</b>
+				<FormattedDate date={premier.data.pubDate} />
+				{marques(premier).map((m) => <span class="test">{m}</span>)}
+			</div>
+			<h3><a href={lien(premier)}>{premier.data.title}</a></h3>
+			<p>{premier.data.description}</p>
+		</article>
+	)}
+	{suite.map((a) => (
+		<article class="ligne">
+			<div class="d"><FormattedDate date={a.data.pubDate} format="court" /></div>
+			<div>
+				<h3><a href={lien(a)}>{a.data.title}</a></h3>
+				<div class="t">
+					{[a.data.type, ...a.data.themes].join(' · ')}
+					{marques(a).map((m) => <span class="test">{m}</span>)}
+				</div>
+			</div>
+		</article>
+	))}
+</section>

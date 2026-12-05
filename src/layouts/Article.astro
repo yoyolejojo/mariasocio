@@ -1,0 +1,81 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
+import { SITE_TITLE } from '../consts';
+import Page from './Page.astro';
+
+type Props = CollectionEntry<'articles'>['data'] & { minutes: number };
+
+const { title, description, pubDate, updatedDate, type, themes, draft, minutes } = Astro.props;
+---
+
+<Page title={`${title} — ${SITE_TITLE}`} description={description}>
+	<article>
+		<header class="bande">
+			<div class="in">
+				<div class="meta">
+					<b>{type}</b>
+					<FormattedDate date={pubDate} />
+					{themes.length > 0 && <span>{themes.join(' · ')}</span>}
+					{draft && <span class="test">BROUILLON — invisible sur le site publié</span>}
+				</div>
+				<h1>{title}</h1>
+				<p class="chap">{description}</p>
+			</div>
+		</header>
+		<div class="par">
+			<span>Par <b>{SITE_TITLE}</b>{updatedDate && <> · mis à jour le <FormattedDate date={updatedDate} /></>}</span>
+			<span>Lecture : {minutes} min</span>
+		</div>
+		<div class="texte">
+			<slot />
+		</div>
+	</article>
+</Page>
+
+<style>
+	.bande { background: var(--bx); color: #fff; }
+	.in { max-width: 1200px; margin: 0 auto; padding: 72px var(--pad) 64px; }
+	.meta { color: var(--rose); font-size: 15px; align-items: center; }
+	.meta b { background: var(--rose); color: var(--bx); padding: 2px 10px; }
+	.meta .test { background: #fff; }
+	h1 { font: 400 88px/.98 var(--font-titre); letter-spacing: -.02em; max-width: 14ch; margin-top: 28px; text-wrap: balance; }
+	.chap { font: 25px/1.45 var(--font-texte); color: #fbe6eb; max-width: 46ch; margin-top: 28px; }
+	.par { max-width: 1200px; margin: 0 auto; padding: 18px var(--pad); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 14px; border-bottom: 1px solid var(--ink); }
+
+	/* Le texte vient du CMS : styles appliqués au HTML généré, d'où :global */
+	.texte { max-width: 680px; margin: 0 auto; padding: 56px 0 96px; font: 20px/1.65 var(--font-texte); }
+	.texte :global(p), .texte :global(ul), .texte :global(ol), .texte :global(blockquote) { margin-bottom: 1.1em; }
+	.texte :global(ul), .texte :global(ol) { padding-left: 1.3em; }
+	.texte > :global(p:first-child::first-letter) { font-family: var(--font-titre); float: left; font-size: 84px; line-height: .85; padding: 6px 10px 0 0; color: var(--bx); }
+	.texte :global(h2) { font: 400 36px/1.1 var(--font-titre); margin: 1.7em 0 .5em; }
+	.texte :global(h3) { font: 700 22px/1.25 var(--font-ui); margin: 1.5em 0 .4em; }
+	.texte :global(a) { color: var(--bx); text-underline-offset: 3px; }
+	.texte :global(blockquote) { border-left: 3px solid var(--bx); padding-left: 20px; font-style: italic; }
+	.texte :global(strong) { font-weight: 600; }
+	.texte :global(sup) { line-height: 0; }
+	.texte :global(sup a) { font: 700 13px var(--font-ui); color: var(--bx); text-decoration: none; padding: 0 2px; }
+	.texte :global(figure) { margin: 44px -120px; font-family: var(--font-ui); }
+	.texte :global(figure img) { display: block; width: 100%; background: var(--rose-l); padding: 28px 32px 20px; }
+	.texte :global(figcaption) { font-size: 15px; line-height: 1.5; border-top: 3px solid var(--ink); padding-top: 10px; }
+	.texte :global(figcaption .source) { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+	.texte :global(table) { width: 100%; border-collapse: collapse; font: 15px var(--font-ui); font-variant-numeric: tabular-nums; margin: 36px 0; }
+	.texte :global(th) { text-align: left; font-weight: 700; border-bottom: 3px solid var(--ink); padding: 8px 16px 8px 0; }
+	.texte :global(td) { border-bottom: 1px solid var(--line); padding: 9px 16px 9px 0; }
+	.texte :global(.footnotes) { border-top: 3px solid var(--ink); margin-top: 56px; padding-top: 18px; font-size: 16px; line-height: 1.55; }
+	/* Sätteri marque ce titre « sr-only » ; la maquette l'affiche */
+	.texte :global(.footnotes h2) { position: static; width: auto; height: auto; clip: auto; overflow: visible; white-space: normal; font-size: 28px; margin: 0 0 12px; }
+	.texte :global(.footnotes li) { margin-bottom: 10px; }
+	.texte :global(.footnotes li::marker) { color: var(--bx); font: 700 15px var(--font-ui); }
+	.texte :global(.footnotes p) { margin: 0; }
+	.texte :global([data-footnote-backref]) { text-decoration: none; margin-left: 4px; }
+
+	@media (max-width: 1100px) { .texte :global(figure) { margin: 40px 0; } }
+	@media (max-width: 900px) {
+		.in { padding-block: 40px; }
+		h1 { font-size: 46px; }
+		.chap { font-size: 21px; }
+		.texte { padding: 32px var(--pad) 64px; font-size: 19px; }
+		.texte :global(figure img) { padding: 16px; }
+	}
+</style>

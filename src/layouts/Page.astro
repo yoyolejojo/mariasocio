@@ -1,0 +1,29 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	header?: boolean;
+}
+
+const { title, description, header = true } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr">
+	<head>
+		<BaseHead title={title} description={description} />
+		<slot name="head" />
+	</head>
+	<body>
+		<a class="sr-only" href="#contenu">Aller au contenu</a>
+		{header && <Header />}
+		<main id="contenu">
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>

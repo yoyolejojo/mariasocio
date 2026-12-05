@@ -1,15 +1,15 @@
 ---
 interface Props {
 	date: Date;
+	format?: 'long' | 'court';
 }
 
-const { date } = Astro.props;
+const { date, format = 'long' } = Astro.props;
+const opts: Intl.DateTimeFormatOptions =
+	format === 'long' ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'short' };
 ---
 
 <time datetime={date.toISOString()}>
-	{date.toLocaleDateString('en-us', {
-		year: 'numeric',
-		month: 'short',
-		day: 'numeric',
-	})}
+	{date.toLocaleDateString('fr-FR', { ...opts, timeZone: 'UTC' })}
+	{format === 'court' && <><br />{date.getUTCFullYear()}</>}
 </time>

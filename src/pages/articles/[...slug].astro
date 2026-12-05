@@ -1,20 +1,19 @@
 ---
-import { type CollectionEntry, getCollection, render } from 'astro:content';
-import BlogPost from '../../layouts/BlogPost.astro';
+import { type CollectionEntry, render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+import { getArticles } from '../../lib/articles';
 
 export async function getStaticPaths() {
-	const posts = await getCollection('articles', ({ data }) => import.meta.env.DEV || !data.draft);
-	return posts.map((post) => ({
-		params: { slug: post.id },
-		props: post,
-	}));
+	return (await getArticles()).map((post) => ({ params: { slug: post.id }, props: post }));
 }
 type Props = CollectionEntry<'articles'>;
 
 const post = Astro.props;
 const { Content } = await render(post);
+// ~230 mots par minute pour un texte argumenté
+const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 230));
 ---
 
-<BlogPost {...post.data}>
+<Article {...post.data} minutes={minutes}>
 	<Content />
-</BlogPost>
+</Article>
