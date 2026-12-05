@@ -10,7 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node src/lib/notes.test.mjs"
+    "test": "node src/lib/notes.test.mjs && node scripts/netlify-ignore.test.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
