@@ -6,10 +6,10 @@ pubDate: 2026-12-05
 draft: true
 ---
 
-| Oui oui |  |  |
-| --------------------- | --- | --- |
-| Bonjour juste un test |  |  |
-|  |  |  |
+| Oui |  |  |  | oui |
+| ----------- | --- | --- | --- | ---------------------- |
+| Bonjour |  |  |  | juste un test |
+| On a réussi |  |  |  | a ajouter des colonnes |
 
 Vite fait je regarde les fonctionnalités 
 
