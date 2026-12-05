@@ -87,34 +87,77 @@ content:
           media: false
 
   - name: projets
-    label: Projets (page À propos)
+    label: Projets
     icon: Briefcase01
-    type: file
-    path: src/data/projets.json
-    list: true
+    type: collection
+    path: src/content/projets
+    filename: '{primary}.md'
+    create:
+      label: Nouveau projet
+    view:
+      fields: [title, annee, draft]
+      primary: title
+      sort: [annee, title]
+      default:
+        sort: annee
+        order: desc
     fields:
-      - name: titre
+      - name: title
         label: Titre du projet
         type: string
         required: true
-      - name: annee
-        label: Année ou période
-        description: Par exemple 2024, ou 2023–2024.
-        type: string
       - name: description
-        label: Description
-        description: La question, les données, la méthode, le résultat. Trois ou quatre phrases.
+        label: Résumé
+        description: Deux ou trois phrases (la question, la méthode, le résultat). Affiché dans la liste des projets de la page À propos.
         type: text
         required: true
+      - name: annee
+        label: Année ou période
+        description: Par exemple 2024, ou 2023–2024. Les projets sont classés du plus récent au plus ancien.
+        type: string
       - name: outils
         label: Outils et méthodes
         description: Un par ligne (ex. R, Stata, entretiens, cartographie).
         type: string
         list: true
       - name: lien
-        label: Lien (facultatif)
-        description: Adresse complète commençant par https:// (dépôt GitHub, PDF, article…).
+        label: Lien externe (facultatif)
+        description: Adresse complète commençant par https:// (dépôt GitHub, PDF, publication…).
         type: string
         pattern:
           regex: '^(https?://.+)?$'
           message: L'adresse doit commencer par https://
+      - name: draft
+        label: Brouillon (non publié sur le site)
+        description: Cochée, le projet est enregistré mais n'apparaît pas sur le site.
+        type: boolean
+        default: true
+      - name: figures
+        label: Figures (graphiques, images)
+        description: Pour placer une figure dans le texte, écrire seul sur une ligne « [Figure 1] », « [Figure 2] »…
+        type: object
+        list:
+          collapsible:
+            summary: 'Figure {index} — {legende}'
+        fields:
+          - name: image
+            label: Image
+            type: image
+            required: true
+          - name: alt
+            label: Description de l'image (pour les personnes malvoyantes)
+            description: Ce que montre l'image, en une ou deux phrases. Obligatoire.
+            type: text
+            required: true
+          - name: legende
+            label: Légende
+            type: string
+          - name: source
+            label: Source
+            type: string
+      - name: body
+        label: Description détaillée du projet
+        description: "Comme un article : titres, tableaux, notes avec [^1]. Pour un bloc de code R coloré : en mode Source, l'entourer d'une ligne ```r avant et d'une ligne ``` après."
+        type: rich-text
+        options:
+          media: false

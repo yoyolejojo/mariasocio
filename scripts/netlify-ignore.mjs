@@ -5,7 +5,7 @@
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
-const ARTICLES = /^src\/content\/articles\/[^/]+\.mdx?$/;
+const ARTICLES = /^src\/content\/(articles|projets)\/[^/]+\.mdx?$/; // articles et projets : même case « Brouillon »
 const IMAGES = /^public\/uploads\//;
 
 // Brouillon = « draft: true » dans l'en-tête de l'article. Fichier absent (null) = pas un article publié.

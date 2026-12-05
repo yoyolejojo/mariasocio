@@ -1,21 +1,9 @@
 ---
-import { z } from 'astro/zod';
 import { SITE_TITLE } from '../consts';
-import donnees from '../data/projets.json';
 import Page from '../layouts/Page.astro';
+import { getProjets } from '../lib/articles';
 
-// Rempli dans Pages CMS (rubrique « Projets ») : on vérifie la forme, un projet mal rempli bloque le build.
-const projets = z
-	.array(
-		z.object({
-			titre: z.string().min(1),
-			annee: z.string().optional(),
-			description: z.string().min(1),
-			outils: z.array(z.string()).default([]),
-			lien: z.union([z.literal(''), z.string().url()]).optional(),
-		}),
-	)
-	.parse(donnees);
+const projets = await getProjets();
 ---
 
 <Page title={`À propos & CV — ${SITE_TITLE}`} description="Parcours, formation et CV.">
@@ -29,16 +17,16 @@ const projets = z
 			{projets.map((p) => (
 				<article class="projet">
 					<div class="tete">
-						<h3>{p.titre}</h3>
-						{p.annee && <span class="annee">{p.annee}</span>}
+						<h3><a href={`/projets/${p.id}/`}>{p.data.title}</a></h3>
+						{p.data.annee && <span class="annee">{p.data.annee}</span>}
 					</div>
-					<p>{p.description}</p>
-					{p.outils.length > 0 && (
+					<p>{p.data.description}</p>
+					{p.data.outils.length > 0 && (
 						<ul class="outils" aria-label="Outils et méthodes">
-							{p.outils.map((o) => <li>{o}</li>)}
+							{p.data.outils.map((o) => <li>{o}</li>)}
 						</ul>
 					)}
-					{p.lien && <a class="voir" href={p.lien}>Voir le projet<span class="sr-only"> : {p.titre}</span> →</a>}
+					{p.data.draft && <span class="todo">BROUILLON — invisible sur le site publié</span>}
 				</article>
 			))}
 		</section>
@@ -72,6 +60,8 @@ const projets = z
 	.annee { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
 	.outils { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-top: 14px; }
 	.outils li { font-size: 13px; font-weight: 700; color: var(--bx); background: var(--rose-l); padding: 3px 10px; }
-	.voir { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--bx); }
+	.projet h3 a { text-decoration: none; }
+	.projet h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+	.projet .todo { margin-top: 12px; }
 	@media (max-width: 900px) { .cadre { padding-top: 32px; } h1 { font-size: 46px; } }
 </style>

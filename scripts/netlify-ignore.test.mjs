@@ -18,6 +18,8 @@ const cas = [
 	['config CMS modifiée', [{ chemin: '.pages.yml', avant: 'a', apres: 'b' }], true],
 	['« draft: true » dans le texte, pas l\'en-tête', [{ chemin: A, avant: null, apres: art(false) + '\ndraft: true\n' }], true],
 	['aucun changement', [], true],
+	['nouveau projet en brouillon', [{ chemin: 'src/content/projets/x.md', avant: null, apres: art(true) }], false],
+	['projet publié', [{ chemin: 'src/content/projets/x.md', avant: art(true), apres: art(false) }], true],
 ];
 for (const [nom, changements, attendu] of cas) {
 	assert.strictEqual(build(changements), attendu, nom);

@@ -1,0 +1,18 @@
+---
+import { type CollectionEntry, render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+import { getProjets, minutesDeLecture } from '../../lib/articles';
+
+export async function getStaticPaths() {
+	return (await getProjets()).map((projet) => ({ params: { slug: projet.id }, props: projet }));
+}
+type Props = CollectionEntry<'projets'>;
+
+const projet = Astro.props;
+const { Content } = await render(projet);
+const { annee, outils, ...data } = projet.data;
+---
+
+<Article {...data} etiquette="Projet" details={[annee, ...outils].filter((d): d is string => !!d)} minutes={minutesDeLecture(projet.body)}>
+	<Content />
+</Article>

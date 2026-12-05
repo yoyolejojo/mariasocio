@@ -1,12 +1,22 @@
 ---
-import type { CollectionEntry } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
 import { SITE_TITLE } from '../consts';
 import Page from './Page.astro';
 
-type Props = CollectionEntry<'articles'>['data'] & { minutes: number };
+// Mise en page commune aux articles et aux projets.
+interface Props {
+	title: string;
+	description: string;
+	etiquette: string; // type d'article, ou « Projet »
+	details?: string[]; // thèmes, ou année et outils
+	pubDate?: Date;
+	updatedDate?: Date;
+	draft: boolean;
+	minutes: number;
+	lien?: string;
+}
 
-const { title, description, pubDate, updatedDate, type, themes, draft, minutes } = Astro.props;
+const { title, description, etiquette, details = [], pubDate, updatedDate, draft, minutes, lien } = Astro.props;
 ---
 
 <Page title={`${title} — ${SITE_TITLE}`} description={description}>
@@ -14,9 +24,9 @@ const { title, description, pubDate, updatedDate, type, themes, draft, minutes }
 		<header class="bande">
 			<div class="in">
 				<div class="meta">
-					<b>{type}</b>
-					<FormattedDate date={pubDate} />
-					{themes.length > 0 && <span>{themes.join(' · ')}</span>}
+					<b>{etiquette}</b>
+					{pubDate && <FormattedDate date={pubDate} />}
+					{details.length > 0 && <span>{details.join(' · ')}</span>}
 					{draft && <span class="test">BROUILLON — invisible sur le site publié</span>}
 				</div>
 				<h1>{title}</h1>
@@ -25,7 +35,7 @@ const { title, description, pubDate, updatedDate, type, themes, draft, minutes }
 		</header>
 		<div class="par">
 			<span>Par <b>{SITE_TITLE}</b>{updatedDate && <> · mis à jour le <FormattedDate date={updatedDate} /></>}</span>
-			<span>Lecture : {minutes} min</span>
+			<span>{lien && <><a href={lien}>Voir le projet en ligne →</a> · </>}Lecture : {minutes} min</span>
 		</div>
 		<div class="texte">
 			<slot />
@@ -59,6 +69,9 @@ const { title, description, pubDate, updatedDate, type, themes, draft, minutes }
 	.texte :global(figure img) { display: block; width: 100%; background: var(--rose-l); padding: 28px 32px 20px; }
 	.texte :global(figcaption) { font-size: 15px; line-height: 1.5; border-top: 3px solid var(--ink); padding-top: 10px; }
 	.texte :global(figcaption .source) { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+	.texte :global(pre) { font: 15px/1.55 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; padding: 20px 24px; margin: 32px 0; overflow-x: auto; border-left: 3px solid var(--bx); }
+	.texte :global(pre:not([style])) { background: var(--rose-l); }
+	.texte :global(:not(pre) > code) { font: .85em ui-monospace, Menlo, Consolas, monospace; background: var(--rose-l); padding: 1px 5px; }
 	.texte :global(table) { width: 100%; border-collapse: collapse; font: 15px var(--font-ui); font-variant-numeric: tabular-nums; margin: 36px 0; }
 	.texte :global(th) { text-align: left; font-weight: 700; border-bottom: 3px solid var(--ink); padding: 8px 16px 8px 0; }
 	.texte :global(td) { border-bottom: 1px solid var(--line); padding: 9px 16px 9px 0; }
