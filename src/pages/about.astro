@@ -1,6 +1,21 @@
 ---
+import { z } from 'astro/zod';
 import { SITE_TITLE } from '../consts';
+import donnees from '../data/projets.json';
 import Page from '../layouts/Page.astro';
+
+// Rempli dans Pages CMS (rubrique « Projets ») : on vérifie la forme, un projet mal rempli bloque le build.
+const projets = z
+	.array(
+		z.object({
+			titre: z.string().min(1),
+			annee: z.string().optional(),
+			description: z.string().min(1),
+			outils: z.array(z.string()).default([]),
+			lien: z.union([z.literal(''), z.string().url()]).optional(),
+		}),
+	)
+	.parse(donnees);
 ---
 
 <Page title={`À propos & CV — ${SITE_TITLE}`} description="Parcours, formation et CV.">
@@ -8,6 +23,25 @@ import Page from '../layouts/Page.astro';
 		<h1>À propos &amp; CV</h1>
 		<p class="lede">Présentation en quelques lignes : parcours, sujets de recherche, ce qu'elle cherche. <span class="todo">À COMPLÉTER</span></p>
 		<p><a class="btn" href="/cv.pdf">Télécharger le CV (PDF)</a> <span class="todo">PDF À FOURNIR</span></p>
+		<section aria-labelledby="projets">
+			<h2 id="projets">Projets</h2>
+			{projets.length === 0 && <p>Projets réalisés (études, enquêtes, analyses de données). <span class="todo">À COMPLÉTER</span></p>}
+			{projets.map((p) => (
+				<article class="projet">
+					<div class="tete">
+						<h3>{p.titre}</h3>
+						{p.annee && <span class="annee">{p.annee}</span>}
+					</div>
+					<p>{p.description}</p>
+					{p.outils.length > 0 && (
+						<ul class="outils" aria-label="Outils et méthodes">
+							{p.outils.map((o) => <li>{o}</li>)}
+						</ul>
+					)}
+					{p.lien && <a class="voir" href={p.lien}>Voir le projet<span class="sr-only"> : {p.titre}</span> →</a>}
+				</article>
+			))}
+		</section>
 		<section>
 			<h2>Formation</h2>
 			<p>Diplômes, établissements, années. <span class="todo">À COMPLÉTER</span></p>
@@ -31,5 +65,13 @@ import Page from '../layouts/Page.astro';
 	section { margin-top: 44px; }
 	h2 { font-size: 15px; font-weight: 700; padding-bottom: 10px; border-bottom: 3px solid var(--ink); margin-bottom: 14px; }
 	section p { font: 19px/1.6 var(--font-texte); }
+	.projet { padding: 22px 0; border-bottom: 1px solid var(--line); }
+	.projet:first-of-type { padding-top: 8px; }
+	.tete { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 8px; }
+	.projet h3 { font: 400 27px/1.15 var(--font-titre); }
+	.annee { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+	.outils { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-top: 14px; }
+	.outils li { font-size: 13px; font-weight: 700; color: var(--bx); background: var(--rose-l); padding: 3px 10px; }
+	.voir { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--bx); }
 	@media (max-width: 900px) { .cadre { padding-top: 32px; } h1 { font-size: 46px; } }
 </style>

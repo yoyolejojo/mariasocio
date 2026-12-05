@@ -85,3 +85,36 @@ content:
         options:
           # Les images passent par « Figures » pour imposer description, légende et source.
           media: false
+
+  - name: projets
+    label: Projets (page À propos)
+    icon: Briefcase01
+    type: file
+    path: src/data/projets.json
+    list: true
+    fields:
+      - name: titre
+        label: Titre du projet
+        type: string
+        required: true
+      - name: annee
+        label: Année ou période
+        description: Par exemple 2024, ou 2023–2024.
+        type: string
+      - name: description
+        label: Description
+        description: La question, les données, la méthode, le résultat. Trois ou quatre phrases.
+        type: text
+        required: true
+      - name: outils
+        label: Outils et méthodes
+        description: Un par ligne (ex. R, Stata, entretiens, cartographie).
+        type: string
+        list: true
+      - name: lien
+        label: Lien (facultatif)
+        description: Adresse complète commençant par https:// (dépôt GitHub, PDF, article…).
+        type: string
+        pattern:
+          regex: '^(https?://.+)?$'
+          message: L'adresse doit commencer par https://
