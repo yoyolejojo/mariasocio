@@ -9,7 +9,7 @@ import { notes } from './src/lib/notes.mjs';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://example.com', // À COMPLÉTER : adresse définitive du site
+	site: 'https://mariamolnar.netlify.app', // à changer si elle prend un nom de domaine
 	integrations: [mdx(), sitemap()],
 	markdown: {
 		processor: satteri({
