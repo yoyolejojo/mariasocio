@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Hors site : original des photos, outils de design locaux
+Photo/
+.claude/
+.agents/
+skills-lock.json
