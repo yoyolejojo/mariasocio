@@ -1,4 +1,6 @@
 ---
+import { Picture } from 'astro:assets';
+import portrait from '../assets/portrait-couleur.jpg';
 import { SITE_TITLE } from '../consts';
 import Page from '../layouts/Page.astro';
 import { getProjets } from '../lib/articles';
@@ -8,8 +10,13 @@ const projets = await getProjets();
 
 <Page title={`À propos & CV — ${SITE_TITLE}`} description="Parcours, formation et CV.">
 	<div class="cadre">
-		<h1>À propos &amp; CV</h1>
-		<p class="lede">Présentation en quelques lignes : parcours, sujets de recherche, ce qu'elle cherche. <span class="todo">À COMPLÉTER</span></p>
+		<div class="intro">
+			<div>
+				<h1>À propos &amp; CV</h1>
+				<p class="lede">Présentation en quelques lignes : parcours, sujets de recherche, ce qu'elle cherche. <span class="todo">À COMPLÉTER</span></p>
+			</div>
+			<Picture src={portrait} formats={['avif', 'webp']} widths={[260, 520]} sizes="260px" alt="Portrait de Maria Molnar devant le Panthéon" class="photo" />
+		</div>
 		<p><a class="btn" href="/cv.pdf">Télécharger le CV (PDF)</a> <span class="todo">PDF À FOURNIR</span></p>
 		<section aria-labelledby="projets">
 			<h2 id="projets">Projets</h2>
@@ -47,6 +54,8 @@ const projets = await getProjets();
 
 <style>
 	.cadre { max-width: 760px; margin: 0 auto; padding: 56px var(--pad) 96px; }
+	.intro { display: grid; grid-template-columns: 1fr 260px; gap: 40px; align-items: end; }
+	.intro :global(.photo) { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 40%; }
 	h1 { font: 400 72px/1 var(--font-titre); letter-spacing: -.02em; }
 	.lede { font: 22px/1.5 var(--font-texte); margin: 24px 0 28px; }
 	.btn { display: inline-flex; align-items: center; min-height: 54px; padding: 0 26px; background: var(--bx); color: #fff; font-weight: 700; text-decoration: none; margin-right: 10px; }
@@ -63,5 +72,5 @@ const projets = await getProjets();
 	.projet h3 a { text-decoration: none; }
 	.projet h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 	.projet .todo { margin-top: 12px; }
-	@media (max-width: 900px) { .cadre { padding-top: 32px; } h1 { font-size: 46px; } }
+	@media (max-width: 900px) { .cadre { padding-top: 32px; } h1 { font-size: 46px; } .intro { grid-template-columns: 1fr; gap: 24px; } .intro > :global(picture) { order: -1; max-width: 260px; } }
 </style>
