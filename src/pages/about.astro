@@ -4,8 +4,14 @@ import portrait from '../assets/portrait-couleur.jpg';
 import { SITE_TITLE } from '../consts';
 import Page from '../layouts/Page.astro';
 import { getProjets } from '../lib/articles';
+// Rempli depuis Pages CMS (« Page À propos ») : voir .pages.yml.
+import apropos from '../data/apropos.json';
 
 const projets = await getProjets();
+// Pages CMS peut écrire null pour une liste vidée.
+const formations = apropos.formations ?? [];
+const experiences = apropos.experiences ?? [];
+const competences = apropos.competences ?? [];
 ---
 
 <Page title={`À propos & CV — ${SITE_TITLE}`} description="Parcours, formation et CV.">
@@ -13,7 +19,7 @@ const projets = await getProjets();
 		<div class="intro">
 			<div>
 				<h1>À propos &amp; CV</h1>
-				<p class="lede">Présentation en quelques lignes : parcours, sujets de recherche, ce qu'elle cherche. <span class="todo">À COMPLÉTER</span></p>
+				<p class="lede">{apropos.presentation || <>Présentation en quelques lignes : parcours, sujets de recherche, ce qu'elle cherche. <span class="todo">À COMPLÉTER</span></>}</p>
 			</div>
 			<Picture src={portrait} formats={['avif', 'webp']} widths={[260, 520]} sizes="260px" alt="Portrait de Maria Molnar devant le Panthéon" class="photo" />
 		</div>
@@ -39,15 +45,45 @@ const projets = await getProjets();
 		</section>
 		<section>
 			<h2>Formation</h2>
-			<p>Diplômes, établissements, années. <span class="todo">À COMPLÉTER</span></p>
+			{formations.length === 0 && <p>Diplômes, établissements, années. <span class="todo">À COMPLÉTER</span></p>}
+			{formations.map((f) => (
+				<div class="entree">
+					<div class="tete">
+						<h3>{f.diplome}</h3>
+						{f.annee && <span class="annee">{f.annee}</span>}
+					</div>
+					{f.etablissement && <p class="lieu">{f.etablissement}</p>}
+					{f.details && <p>{f.details}</p>}
+				</div>
+			))}
 		</section>
 		<section>
 			<h2>Expériences</h2>
-			<p>Postes, stages, missions de recherche. <span class="todo">À COMPLÉTER</span></p>
+			{experiences.length === 0 && <p>Postes, stages, missions de recherche. <span class="todo">À COMPLÉTER</span></p>}
+			{experiences.map((e) => (
+				<div class="entree">
+					<div class="tete">
+						<h3>{e.poste}</h3>
+						{e.periode && <span class="annee">{e.periode}</span>}
+					</div>
+					{e.structure && <p class="lieu">{e.structure}</p>}
+					{e.description && <p>{e.description}</p>}
+				</div>
+			))}
 		</section>
 		<section>
 			<h2>Compétences</h2>
-			<p>Méthodes (enquêtes, entretiens, statistiques…), logiciels, langues. <span class="todo">À COMPLÉTER</span></p>
+			{competences.length === 0 && <p>Méthodes (enquêtes, entretiens, statistiques…), logiciels, langues. <span class="todo">À COMPLÉTER</span></p>}
+			{competences.map((c) => (
+				<div class="entree">
+					<h3>{c.categorie}</h3>
+					{(c.elements ?? []).length > 0 && (
+						<ul class="outils">
+							{c.elements.map((el) => <li>{el}</li>)}
+						</ul>
+					)}
+				</div>
+			))}
 		</section>
 	</div>
 </Page>
@@ -62,8 +98,11 @@ const projets = await getProjets();
 	section { margin-top: 44px; }
 	h2 { font-size: 15px; font-weight: 700; padding-bottom: 10px; border-bottom: 3px solid var(--ink); margin-bottom: 14px; }
 	section p { font: 19px/1.6 var(--font-texte); }
-	.projet { padding: 22px 0; border-bottom: 1px solid var(--line); }
-	.projet:first-of-type { padding-top: 8px; }
+	.projet, .entree { padding: 22px 0; border-bottom: 1px solid var(--line); }
+	.projet:first-of-type, .entree:first-of-type { padding-top: 8px; }
+	.entree h3 { font: 400 23px/1.2 var(--font-titre); }
+	.entree .outils { margin-top: 10px; }
+	.lieu { color: var(--muted); }
 	.tete { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 8px; }
 	.projet h3 { font: 400 27px/1.15 var(--font-titre); }
 	.annee { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }

@@ -161,3 +161,80 @@ content:
         type: rich-text
         options:
           media: false
+
+  - name: apropos
+    label: Page À propos
+    type: file
+    path: src/data/apropos.json
+    format: json
+    fields:
+      - name: presentation
+        label: Présentation
+        description: Quelques lignes en haut de la page (parcours, sujets de recherche, ce que vous cherchez).
+        type: text
+      - name: formations
+        label: Formation
+        description: Dans l'ordre d'affichage (le plus récent en premier). Les flèches permettent de réordonner.
+        type: object
+        list:
+          collapsible:
+            summary: '{diplome} — {annee}'
+        fields:
+          - name: diplome
+            label: Diplôme
+            description: Ex. Master 2 Sociologie quantitative.
+            type: string
+            required: true
+          - name: etablissement
+            label: Établissement
+            type: string
+          - name: annee
+            label: Année ou période
+            description: Ex. 2024, ou 2022–2024.
+            type: string
+          - name: details
+            label: Détails (facultatif)
+            description: Mention, spécialité, titre du mémoire…
+            type: text
+      - name: experiences
+        label: Expériences
+        description: Dans l'ordre d'affichage (le plus récent en premier).
+        type: object
+        list:
+          collapsible:
+            summary: '{poste} — {structure}'
+        fields:
+          - name: poste
+            label: Poste ou mission
+            description: Ex. Stagiaire chargée d'études.
+            type: string
+            required: true
+          - name: structure
+            label: Structure
+            description: Laboratoire, entreprise, association…
+            type: string
+          - name: periode
+            label: Période
+            description: Ex. mars–août 2024.
+            type: string
+          - name: description
+            label: Description (facultatif)
+            description: Ce que vous y avez fait, en deux ou trois phrases.
+            type: text
+      - name: competences
+        label: Compétences
+        description: Une rubrique par catégorie (ex. Méthodes, Logiciels, Langues).
+        type: object
+        list:
+          collapsible:
+            summary: '{categorie}'
+        fields:
+          - name: categorie
+            label: Catégorie
+            type: string
+            required: true
+          - name: elements
+            label: Éléments
+            description: Un par ligne (ex. R, Stata, entretiens semi-directifs).
+            type: string
+            list: true
