@@ -25,6 +25,7 @@ pnpm-debug.log*
 
 # Hors site : original des photos, outils de design locaux
 Photo/
+CV/
 .claude/
 .agents/
 skills-lock.json
