@@ -6,12 +6,15 @@ import Page from '../layouts/Page.astro';
 import { getProjets } from '../lib/articles';
 // Rempli depuis Pages CMS (« Page À propos ») : voir .pages.yml.
 import apropos from '../data/apropos.json';
+import { markdownToHtml } from 'satteri';
 
 const projets = await getProjets();
 // Pages CMS peut écrire null pour une liste vidée.
 const formations = apropos.formations ?? [];
 const experiences = apropos.experiences ?? [];
 const competences = apropos.competences ?? [];
+// Détails et descriptions : Markdown écrit dans l'éditeur enrichi de Pages CMS.
+const html = (md) => markdownToHtml(md).html;
 ---
 
 <Page title={`À propos & CV — ${SITE_TITLE}`} description="Parcours, formation et CV.">
@@ -19,14 +22,14 @@ const competences = apropos.competences ?? [];
 		<div class="intro">
 			<div>
 				<h1>À propos &amp; CV</h1>
-				<p class="lede">{apropos.presentation || <>Présentation en quelques lignes : parcours, sujets de recherche, ce qu'elle cherche. <span class="todo">À COMPLÉTER</span></>}</p>
+				<p class="lede">{apropos.presentation || <>Présentation en quelques lignes : parcours, sujets de recherche, ce qu'elle cherche.</>}</p>
 			</div>
 			<Picture src={portrait} formats={['avif', 'webp']} widths={[260, 520]} sizes="260px" alt="Portrait de Maria Molnar devant le Panthéon" class="photo" />
 		</div>
-		<p><a class="btn" href="/cv.pdf">Télécharger le CV (PDF)</a> <span class="todo">PDF À FOURNIR</span></p>
+		<p><a class="btn" href="/cv.pdf">Télécharger le CV (PDF)</a></p>
 		<section aria-labelledby="projets">
 			<h2 id="projets">Projets</h2>
-			{projets.length === 0 && <p>Projets réalisés (études, enquêtes, analyses de données). <span class="todo">À COMPLÉTER</span></p>}
+			{projets.length === 0 && <p>Projets réalisés (études, enquêtes, analyses de données).</p>}
 			{projets.map((p) => (
 				<article class="projet">
 					<div class="tete">
@@ -45,7 +48,7 @@ const competences = apropos.competences ?? [];
 		</section>
 		<section>
 			<h2>Formation</h2>
-			{formations.length === 0 && <p>Diplômes, établissements, années. <span class="todo">À COMPLÉTER</span></p>}
+			{formations.length === 0 && <p>Diplômes, établissements, années.</p>}
 			{formations.map((f) => (
 				<div class="entree">
 					<div class="tete">
@@ -53,13 +56,13 @@ const competences = apropos.competences ?? [];
 						{f.annee && <span class="annee">{f.annee}</span>}
 					</div>
 					{f.etablissement && <p class="lieu">{f.etablissement}</p>}
-					{f.details && <p>{f.details}</p>}
+					{f.details && <div class="detail" set:html={html(f.details)} />}
 				</div>
 			))}
 		</section>
 		<section>
 			<h2>Expériences</h2>
-			{experiences.length === 0 && <p>Postes, stages, missions de recherche. <span class="todo">À COMPLÉTER</span></p>}
+			{experiences.length === 0 && <p>Postes, stages, missions de recherche.</p>}
 			{experiences.map((e) => (
 				<div class="entree">
 					<div class="tete">
@@ -67,13 +70,13 @@ const competences = apropos.competences ?? [];
 						{e.periode && <span class="annee">{e.periode}</span>}
 					</div>
 					{e.structure && <p class="lieu">{e.structure}</p>}
-					{e.description && <p>{e.description}</p>}
+					{e.description && <div class="detail" set:html={html(e.description)} />}
 				</div>
 			))}
 		</section>
 		<section>
 			<h2>Compétences</h2>
-			{competences.length === 0 && <p>Méthodes (enquêtes, entretiens, statistiques…), logiciels, langues. <span class="todo">À COMPLÉTER</span></p>}
+			{competences.length === 0 && <p>Méthodes (enquêtes, entretiens, statistiques…), logiciels, langues.</p>}
 			{competences.map((c) => (
 				<div class="entree">
 					<h3>{c.categorie}</h3>
@@ -93,11 +96,15 @@ const competences = apropos.competences ?? [];
 	.intro { display: grid; grid-template-columns: 1fr 260px; gap: 40px; align-items: end; }
 	.intro :global(.photo) { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 40%; }
 	h1 { font: 400 72px/1 var(--font-titre); letter-spacing: -.02em; }
-	.lede { font: 22px/1.5 var(--font-texte); margin: 24px 0 28px; }
+	.lede { font: 18px/1.65 var(--font-texte); margin: 24px 0 28px; text-align: justify; hyphens: auto; }
 	.btn { display: inline-flex; align-items: center; min-height: 54px; padding: 0 26px; background: var(--bx); color: #fff; font-weight: 700; text-decoration: none; margin-right: 10px; }
 	section { margin-top: 44px; }
 	h2 { font-size: 15px; font-weight: 700; padding-bottom: 10px; border-bottom: 3px solid var(--ink); margin-bottom: 14px; }
-	section p { font: 19px/1.6 var(--font-texte); }
+	section p { font: 19px/1.6 var(--font-texte); text-align: justify; hyphens: auto; }
+	section .detail :global(:is(p, li)) { font: 16px/1.6 var(--font-texte); text-align: justify; hyphens: auto; }
+	.detail :global(ul) { padding-left: 1.2em; }
+	.detail :global(:is(p, ul, ol) + :is(p, ul, ol)) { margin-top: 10px; }
+	.detail :global(p + :is(ul, ol)) { margin-top: 2px; }
 	.projet, .entree { padding: 22px 0; border-bottom: 1px solid var(--line); }
 	.projet:first-of-type, .entree:first-of-type { padding-top: 8px; }
 	.entree h3 { font: 400 23px/1.2 var(--font-titre); }

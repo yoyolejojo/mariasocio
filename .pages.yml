@@ -194,8 +194,10 @@ content:
             type: string
           - name: details
             label: Détails (facultatif)
-            description: Mention, spécialité, titre du mémoire…
-            type: text
+            description: Mention, spécialité, titre du mémoire, cours suivis… Gras, puces et italique disponibles.
+            type: rich-text
+            options:
+              media: false
       - name: experiences
         label: Expériences
         description: Dans l'ordre d'affichage (le plus récent en premier).
@@ -219,8 +221,10 @@ content:
             type: string
           - name: description
             label: Description (facultatif)
-            description: Ce que vous y avez fait, en deux ou trois phrases.
-            type: text
+            description: Ce que vous y avez fait. Gras, puces et italique disponibles.
+            type: rich-text
+            options:
+              media: false
       - name: competences
         label: Compétences
         description: Une rubrique par catégorie (ex. Méthodes, Logiciels, Langues).
