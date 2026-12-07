@@ -1,6 +1,82 @@
 {
-  "presentation": "",
-  "formations": [],
-  "experiences": [],
-  "competences": []
+  "presentation": "Diplômée du master Chargée d’études et de recherches économiques et sociales de l’Université Paris 1 Panthéon-Sorbonne, je m’intéresse aux questions d’actualité et à ce que la sociologie et l’économie permettent d’en comprendre. Mon goût pour les études et la recherche vient de cette curiosité : j’aime partir d’une question qui fait débat, enquêter et confronter les explications aux données comme aux expériences des personnes concernées.\n\nL’écriture occupe une place importante dans ma démarche. J’aime trouver les mots justes pour rendre un raisonnement accessible tout en préservant ses nuances. À travers mes articles, je souhaite partager des connaissances qui permettent à chacun de porter un regard éclairé sur l’actualité, de questionner des idées reçues et de prendre part au débat public.",
+  "formations": [
+    {
+      "diplome": "Master 2 Chargé.e.s d’Études et de Recherches Économiques et Sociales, Mention Bien",
+      "etablissement": "Université Paris 1 Panthéon-Sorbonne",
+      "annee": "2025-2026",
+      "details": "Méthodes d’enquête et analyse de données\n- Données et indicateurs : Sources de données et construction d’indicateurs économiques et sociaux.\n- Méthodes d’enquête et techniques qualitatives : Entretiens, groupes de discussion (focus groups) et observation.\n- Techniques quantitatives : Statistique descriptive, analyse en composantes principales (ACP), régression, modèles logit et modèles de durée.\n- Logiciel statistique : Initiation à l’analyse de données avec R.\n\nEnseignements thématiques\n- Travail et emploi : Organisation et conditions de travail, sociologie du travail et de l’emploi.\n- Famille, conditions de vie et insertion — Sociologie de la famille et méthodes d’évaluation des politiques sociales.\n- Protection sociale et insertion : Macroéconomie, sociologie de la protection sociale et de l’insertion.\n- Santé : Économie de la santé, sociologie des malades et du système de santé.\n- Ville, logement et territoires : Économie du logement, sociologie de l’habitat et des politiques urbaines, politiques d’aménagement du territoire."
+    },
+    {
+      "diplome": "Master 1 Sciences Économiques et Sociales parcours Economie, Mention Bien",
+      "etablissement": "Université Paris 1 Panthéon-Sorbonne",
+      "annee": "2024-2025",
+      "details": "Méthodes quantitatives\n- Techniques quantitatives\nFondements de l’économie\n- Épistémologie économique\n- Histoire de la pensée économique contemporaine\n\nÉconomie contemporaine, travail et répartition\n- Questions économiques contemporaines\n- Crise et répartition\n- Économie du travail et de l’emploi\n\nSociologie\n- Socialisation et comportements sociaux\n- Sociologie économique\n"
+    },
+    {
+      "diplome": "Licence Droit Économie Gestion parcours AES, Mention Bien",
+      "etablissement": "Paris 1 Panthéon Sorbonne",
+      "annee": "2021-2024",
+      "details": "Sociologie et méthodes d’enquête\n- Sociologie générale, mobilité sociale, famille et âges de la vie\n- Sociologie de l’éducation et de la formation, sociologie du travail et de l’emploi\n- Statistiques et méthodes quantitatives appliquées aux sciences sociales \n- Pratique de l’enquête par entretien et par questionnaire\n\nÉconomie et finances publiques\n- Microéconomie et macroéconomie, de l’initiation à l’analyse approfondie\n- Économie du travail et de la protection sociale\n- Finances publiques et enjeux économiques et sociaux de l’action publique \n\nDroit et institutions\n- Introduction au droit, droit des personnes et des biens, droit des obligations\n- Droit administratif et institutions politiques\n- Droit du travail et relations individuelles de travail \n\nGestion des organisations et ressources humaines\n- Gestion des organisations et management des entreprises\n- Comptabilité et gestion financière\n- Gestion des ressources humaines Université Paris 1 Panthéon-Sorbonne\n\nHistoire et enseignements transversaux\n- Histoire politique et économique de la France, histoire sociale et culturelle\n- Approches pluridisciplinaires des questions européennes et du développement durable\n- Anglais, expression écrite et orale, outils numériques Université Paris 1 Panthéon-Sorbonne\n\nSemestre Erasmus à Bucarest\n- Sciences politiques\n- Politiques publiques familiales\n- Sociologie du genre\n- Économie internationale\n"
+    }
+  ],
+  "experiences": [
+    {
+      "poste": "Consultante Économique et Sociale (stage)",
+      "structure": "Syndex",
+      "periode": "avril-octobre 2026",
+      "description": "- Contribution aux missions d’expertise de grands acteurs de la banque, assurance et\nprotection sociale\n- Analyse de données économiques et sociales sur Excel (TCD)\n- Participation aux entretiens CSE / directions\n- Rédaction et synthèse : rapports, comptes rendus et notes d’entretien\n- Veille sectorielle et benchmarks\n- Sensibilisation aux enjeux d’égalité professionnelle F/H : rédaction d’articles et de supports"
+    },
+    {
+      "poste": "Tutrice en Économie, Sociologie et Droit",
+      "structure": "Université Paris 1 Panthéon Sorbonne (CDD)",
+      "periode": "septembre 2024 - mai 2025",
+      "description": "- Accompagnement pédagogique individuel et collectif d’étudiants\n- Explication et vulgarisation de notions économiques, sociologiques et juridiques\n- Conception de supports et exercices de révision\n- Aide à la méthodologie universitaire et à la préparation des examens"
+    },
+    {
+      "poste": "Assistante d’Attaché Principal",
+      "structure": "Ministère de l’Intérieur et des Outre-mer",
+      "periode": "mai 2023- août 2023",
+      "description": "- Gestion de projet QVT (Qualité de Vie au Travail)\n- Rédaction de notes de synthèse\n- Réception des appels et rédaction de mails\n- Participation aux réunions et réalisation de présentation\n- Planification et gestion d’agendas"
+    }
+  ],
+  "competences": [
+    {
+      "categorie": "Méthodologie qualitative",
+      "elements": [
+        "Élaboration de guides d’entretien",
+        "Conduite d’entretiens semi-directifs",
+        "Observation participante",
+        "Rédaction de comptes rendus d’entretien",
+        " Analyse thématique des matériaux recueillis",
+        "Recherches documentaires : sources académiques, scientifiques"
+      ]
+    },
+    {
+      "categorie": "Méthode quantitative",
+      "elements": [
+        "Conception de questionnaires",
+        "Préparation et fusion de bases de données (Excel)",
+        "Statistiques descriptives (tris à plat, tableaux croisés)",
+        "Construction d’indicateurs",
+        "Analyse et présentation des résultats sous forme de tableaux et de graphiques",
+        "Maîtrise Word, PowerPoint et Excel",
+        "Logiciel Excel : tableaux croisés dynamiques, formules complexes",
+        "Logiciel R Studio : tests statistiques, régressions linéaires et logistiques, analyse des correspondances multiples (ACM) et classification ascendante hiérarchique (CAH)."
+      ]
+    },
+    {
+      "categorie": "Autres compétances profesionnelles",
+      "elements": [
+        "Qualités réactionnelles",
+        "Esprit de synthèse",
+        "Organisation et rigueur",
+        "Travail en équipe",
+        "Écoute et communication",
+        "Curiosité",
+        "Force de proposition",
+        "Dynamisme"
+      ]
+    }
+  ]
 }
